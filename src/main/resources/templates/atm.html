@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ATM</title>
+</head>
+<body>
+<h1>ATM</h1>
+<p>Welcome, <strong th:text="${account.username}">user</strong></p>
+<p>Current balance:
+    <strong>$<span th:text="${account.balance}">1000.00</span></strong>
+</p>
+
+<p th:if="${message}" th:text="${message}"></p>
+<p th:if="${error}" th:text="${error}"></p>
+
+<h2>Deposit</h2>
+<form action="/deposit" method="post">
+    <input type="number" name="amount" min="0.01" step="0.01" required>
+    <button type="submit">Deposit</button>
+</form>
+
+<h2>Withdraw</h2>
+<form action="/withdraw" method="post">
+    <input type="number" name="amount" min="0.01" step="0.01" required>
+    <button type="submit">Withdraw</button>
+</form>
+
+<form action="/logout" method="post">
+    <button type="submit">Log out</button>
+</form>
+</body>
+</html>
